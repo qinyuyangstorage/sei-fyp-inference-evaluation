@@ -15,4 +15,4 @@ jobs:
           python-version: "3.11"
       - run: pip install pytest
       - run: python scripts/validate_public_release.py
-      - run: pytest -q
+      - run: python -m pytest -q
