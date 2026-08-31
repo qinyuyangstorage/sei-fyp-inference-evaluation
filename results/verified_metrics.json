@@ -1,0 +1,36 @@
+{
+  "scope": "Inference-only evaluation using a pretrained SEI checkpoint",
+  "dataset": "Authorized MIMIC-CXR test split",
+  "public_sample_level_data": false,
+  "selection_rule": "Highest recorded BLEU-4 and CIDEr among the decoding configurations",
+  "best_recorded_decoding": {
+    "equivalent_experiments": [
+      "decoding_beam3",
+      "decoding_temp10"
+    ],
+    "total_samples": 3851,
+    "BLEU_4": 0.12606228157374177,
+    "METEOR": 0.15271909287114555,
+    "ROUGE_L": 0.2894574365336267,
+    "CIDEr": 0.19256283406346636,
+    "chexbert_5_micro_f1": 0.5269552012148824
+  },
+  "ablation_no_similar_cases": {
+    "experiment": "ablation_no_sk",
+    "total_samples": 3851,
+    "BLEU_4": 0.07825130601566758,
+    "METEOR": 0.12406912249091784,
+    "ROUGE_L": 0.254465615819179,
+    "CIDEr": 0.08610432276532642,
+    "chexbert_5_micro_f1": 0.37518565063406834
+  },
+  "unavailable_metrics": {
+    "F1-Radgraph-partial": "Not successfully reproduced because of library compatibility; zeros in the raw export are placeholders, not performance values."
+  },
+  "not_validated_as_ablation": [
+    "ablation_sk1",
+    "ablation_sk3",
+    "ablation_sk5"
+  ],
+  "not_validated_reason": "The three recorded rows are identical; parameter propagation and cache isolation must be rerun before interpreting them as a top-k comparison."
+}

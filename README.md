@@ -17,7 +17,7 @@ Completed work:
 
 ## Verified evaluation snapshot
 
-The strongest recorded decoding configuration was `beam_size=3`, `temperature=1.0`:
+The highest recorded BLEU-4 and CIDEr values among the decoding configurations occurred for `beam_size=3`; the `temperature=1.0` row contains the same recorded outputs:
 
 | Metric | Recorded value |
 |---|---:|
@@ -38,6 +38,8 @@ python scripts/validate_public_release.py
 python -m pytest -q
 ```
 
+`results/verified_metrics.json` is the interpretation-safe summary used by the script. The original aggregate CSV and JSON are retained for auditability; `results/README.md` documents their placeholder and duplicate-row limitations.
+
 ## Interpretation limits
 
 - RadGraph F1 was not reproduced because of library compatibility; historical zero values are not model-performance measurements.
@@ -56,3 +58,7 @@ This public portfolio repository contains only aggregate metrics, a small result
 K. Liu et al., “Structural Entities Extraction and Patient Indications Incorporation for Chest X-Ray Report Generation,” MICCAI 2024, DOI: `10.1007/978-3-031-72384-1_41`.
 
 Academic evaluation only. This repository is not a medical device and must not be used for clinical diagnosis or patient care.
+
+## License
+
+The portfolio scripts and documentation are released under the MIT License. The SEI model, MIMIC-CXR data, pretrained checkpoints, and cited publications are not redistributed and remain subject to their original terms.
